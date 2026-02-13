@@ -457,6 +457,13 @@ close:
     ngx_http_upstream_keepalive_close(c);
 
     ngx_queue_remove(&item->queue);
+
+    if (conf == NULL) {
+        ngx_log_error(NGX_LOG_ALERT, ev->log, 0,
+                      "keepalive close handler: conf is NULL");
+        return;
+    }
+
     ngx_queue_insert_head(&conf->free, &item->queue);
 }
 
